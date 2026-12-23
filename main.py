@@ -57,14 +57,16 @@ class SupervisorAgent:
 
 
 # Main program
+if __name__ == "__main__":
 
-supervisor = SupervisorAgent()
+    supervisor = SupervisorAgent()
 
-topic = input("Enter a research topic: ")
+    topic = input("Enter a research topic: ")
 
-final_report = supervisor.run_task(topic)
+    final_report = supervisor.run_task(topic)
 
-print("\n--------- FINAL REPORT ---------")
+    print(final_report)
+
 print("Topic:", final_report["topic"])
 
 for finding in final_report["findings"]:
