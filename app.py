@@ -1,0 +1,43 @@
+
+import streamlit as st
+
+from main import SupervisorAgent
+
+st.set_page_config(
+    page_title="AI Research Assistant",
+    page_icon="🔎",
+    layout="centered"
+)
+
+st.title("AI Research Assistant")
+
+st.write(
+    "A simple multi-agent system "
+    "for organising research tasks."
+)
+
+st.divider()
+
+topic = st.text_input(
+    "Enter your research topic",
+    placeholder="Example: Renewable Energy"
+)
+
+if st.button("Start Research"):
+
+    if topic.strip():
+
+        supervisor = SupervisorAgent()
+
+        with st.spinner("Working on your topic..."):
+            report = supervisor.run_task(topic)
+
+        st.subheader("Research Report")
+
+        for finding in report["findings"]:
+            st.write("•", finding)
+
+        st.success(report["status"])
+
+    else:
+        st.warning("Please enter a research topic.")
