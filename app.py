@@ -46,3 +46,38 @@ if st.button("Start Research"):
 
     else:
         st.warning("Please enter a research topic.")
+def load_css(file_name):
+    with open(file_name) as f:
+        css = f.read()
+
+    st.markdown(
+        f"<style>{css}</style>",
+        unsafe_allow_html=True
+    )
+
+
+
+def load_css(file_name):
+    with open(file_name) as f:
+        css = f.read()
+
+    st.markdown(
+        f"<style>{css}</style>",
+        unsafe_allow_html=True
+    )
+
+
+def load_css(file_name):
+    with open(file_name) as f:
+        css = f.read()
+
+    st.markdown(
+        f"<style>{css}</style>",
+        unsafe_allow_html=True
+    )
+
+
+load_css("style.css")
+
+
+
