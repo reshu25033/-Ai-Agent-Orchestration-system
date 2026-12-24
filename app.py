@@ -29,8 +29,13 @@ if st.button("Start Research"):
 
         supervisor = SupervisorAgent()
 
-        with st.spinner("Working on your topic..."):
-            report = supervisor.run_task(topic)
+        try:
+            with st.spinner("Working on your topic..."):
+                report = supervisor.run_task(topic)
+        except Exception as e:
+            print(e)
+            st.error("Couldn't get results. Please try again later.")
+            st.stop()
 
         st.subheader("Research Report")
 
