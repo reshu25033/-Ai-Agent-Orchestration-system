@@ -1,0 +1,46 @@
+
+/* AI Research Assistant Theme */
+
+.stApp {
+    background-color: #FFF9ED;
+}
+
+/* Main headings */
+h1 {
+    color: #DC2626 !important;
+}
+
+h2, h3 {
+    color: #F97316 !important;
+}
+
+/* Text */
+p, label {
+    color: #49351D;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(
+        90deg,
+        #FACC15,
+        #F97316,
+        #DC2626
+    );
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    padding: 10px 25px;
+}
+
+/* Input box */
+.stTextInput input {
+    border: 2px solid #F97316;
+    border-radius: 10px;
+}
+
+/* Dividers */
+hr {
+    border-color: #FACC15;
+}
