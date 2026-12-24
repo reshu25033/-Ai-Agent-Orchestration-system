@@ -1,68 +1,41 @@
-# AI Agent Orchestration System
-# First version - Basic multi-agent workflow
+# Small research assistant with 3 agents
+from google import genai
 
 
 class ResearchAgent:
-
     def research(self, topic):
-        print("\nResearch Agent: Working on the topic...")
+        client = genai.Client()  # picks up the API key itself
 
-        # Creating a simple research summary for testing
-        result = {
-            "topic": topic,
-            "findings": [
-                f"Understanding the basics of {topic}",
-                f"Exploring important applications of {topic}",
-                f"Identifying its benefits and challenges"
-            ]
-        }
+        prompt = f"Give me 5 short facts about {topic}, one per line. No intro."
+        response = client.interactions.create(
+            model="gemini-3.8-flash", input=prompt
+        )
 
-        return result
+        # turn the reply into a clean list
+        findings = []
+        for line in response.output_text.split("\n"):
+            line = line.strip("-*• ")
+            if line:
+                findings.append(line)
+
+        return findings
 
 
 class ReviewerAgent:
-
-    def review(self, research_data):
-        print("Reviewer Agent: Checking the findings...")
-
-        # Checking whether the research has useful information
-        if research_data["findings"]:
-            status = "Approved"
-        else:
-            status = "Needs improvement"
-
-        return {
-            "topic": research_data["topic"],
-            "findings": research_data["findings"],
-            "status": status
-        }
+    def review(self, findings):
+        # basic check for now, only looks if we got anything
+        if findings:
+            return "Approved"
+        return "Needs improvement"
 
 
 class SupervisorAgent:
-
-    def __init__(self):
-        self.researcher = ResearchAgent()
-        self.reviewer = ReviewerAgent()
-
     def run_task(self, topic):
-        print("\nSupervisor Agent: Starting the task...")
-
-        research_data = self.researcher.research(topic)
-
-        reviewed_data = self.reviewer.review(research_data)
-
-        print("\nTask completed!")
-
-        return reviewed_data
+        findings = ResearchAgent().research(topic)
+        status = ReviewerAgent().review(findings)
+        return {"findings": findings, "status": status}
 
 
-# Main program
 if __name__ == "__main__":
-
-    supervisor = SupervisorAgent()
-
-    topic = input("Enter a research topic: ")
-
-    final_report = supervisor.run_task(topic)
-
-    print(final_report) 
+    topic = input("Enter a topic: ")
+    print(SupervisorAgent().run_task(topic))
