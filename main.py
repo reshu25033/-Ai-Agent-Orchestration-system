@@ -65,11 +65,4 @@ if __name__ == "__main__":
 
     final_report = supervisor.run_task(topic)
 
-    print(final_report)
-
-print("Topic:", final_report["topic"])
-
-for finding in final_report["findings"]:
-    print("-", finding)
-
-print("Review Status:", final_report["status"])
+    print(final_report) 
